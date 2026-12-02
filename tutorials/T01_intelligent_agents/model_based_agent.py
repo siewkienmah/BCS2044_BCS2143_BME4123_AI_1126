@@ -22,16 +22,18 @@ class ModelBasedVacuumAgent:
         Returns:
             One of "Suck", "Left", "Right" or "NoOp".
         """
-        # Step 1: update the internal state from the percept.
+
         self.state[location] = status
 
-        # Step 2: choose an action using the state.
-        # TODO: if the current square is dirty, remember it will be clean
-        #       after sucking, and return "Suck".
-        # TODO: if both squares are known to be "Clean", return "NoOp".
-        # TODO: otherwise move to the other square.
-        raise NotImplementedError("Complete ModelBasedVacuumAgent.act")
-
+        if status == "Dirty":
+            self.state[location] = "Clean"
+            return "Suck"
+        elif self.state["A"] == "Clean" and self.state["B"] == "Clean":
+            return "NoOp"
+        elif location == "A":
+            return "Right"
+        elif location == "B":
+            return "Left"
 
 if __name__ == "__main__":
     agent = ModelBasedVacuumAgent()
